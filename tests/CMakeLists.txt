@@ -24,6 +24,7 @@ add_executable(raytracer_tests
   geometry/plane_test.cpp
   geometry/ray_test.cpp
   geometry/sphere_test.cpp
+  geometry/triangle_test.cpp
   io/png_saver_test.cpp
   material/flat_shader_test.cpp
   material/lambert_shader_test.cpp

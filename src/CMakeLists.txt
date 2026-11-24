@@ -25,6 +25,7 @@ add_library(raytracer_core
   geometry/plane.cpp
   geometry/ray.cpp
   geometry/sphere.cpp
+  geometry/triangle.cpp
   io/png_saver.cpp
   material/flat_shader.cpp
   material/lambert_shader.cpp
