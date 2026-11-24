@@ -6,6 +6,9 @@
 #include "raytracer/colour/colour.hpp"
 #include "raytracer/geometry/plane.hpp"
 #include "raytracer/geometry/sphere.hpp"
+#include "raytracer/geometry/triangle.hpp"
+#include "raytracer/io/image_saver.hpp"
+#include "raytracer/io/jpeg_saver.hpp"
 #include "raytracer/io/png_saver.hpp"
 #include "raytracer/material/lambert_shader.hpp"
 #include "raytracer/math/vector.hpp"
@@ -15,10 +18,10 @@
 
 namespace {
 
-// Saves the image as a PNG, in the folder where the program is started.
-bool save(const raytracer::Image& image, const std::string& path) {
+// Saves the image with the given saver (PNG, JPEG, ...), in the folder where the program is
+// started. It does not need to know the format: that is the point of ImageSaver.
+bool save(raytracer::ImageSaver& saver, const raytracer::Image& image, const std::string& path) {
   try {
-    raytracer::PngSaver saver;
     saver.save(image, path);
     return true;
   } catch (const std::exception& error) {
@@ -46,16 +49,27 @@ int main() {
   scene.add(std::make_unique<raytracer::Plane>(raytracer::Vector(0, -5, 0),
                                                raytracer::Vector(0, 1, 0), grey));
 
+  // ...and a blue triangle floating in front of the sphere, on the right. The corners go clockwise
+  // as the camera sees them, so the normal (from the corner order) points back at the camera.
+  auto blue = std::make_shared<raytracer::LambertShader>(raytracer::Colour(0.2, 0.4, 1));
+  scene.add(std::make_unique<raytracer::Triangle>(
+      raytracer::Vector(0.8, -1.5, 2), raytracer::Vector(1.6, 1, 2), raytracer::Vector(2.4, -1.5, 2),
+      blue));
+
   // Render the scene into an image
   const unsigned int imageWidth = 512;
   const unsigned int imageHeight = 512;
   raytracer::Image image = camera.render(scene, imageWidth, imageHeight);
 
-  // Save the rendered image to a file, and say where it is
-  const std::string path = "image.png";
-  if (!save(image, path)) {
+  // Save the rendered image to two files, and say where they are: the PNG keeps the exact
+  // colours, the JPEG is smaller.
+  raytracer::PngSaver pngSaver;
+  raytracer::JpegSaver jpegSaver;
+  const std::string pngPath = "image.png";
+  const std::string jpegPath = "image.jpg";
+  if (!save(pngSaver, image, pngPath) || !save(jpegSaver, image, jpegPath)) {
     return 1;
   }
-  std::cout << path << '\n';
+  std::cout << pngPath << '\n' << jpegPath << '\n';
   return 0;
 }
