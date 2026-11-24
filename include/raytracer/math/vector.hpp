@@ -30,6 +30,12 @@ class Vector {
   // x * other.x + y * other.y + z * other.z.
   double dot(const Vector& other) const;
 
+  // Returns the cross product of this vector and "other": a new vector at a right angle to both.
+  // Its length is the area of the parallelogram that the two vectors make, so it is (0, 0, 0) when
+  // they point the same way (or opposite ways). The order counts: a.cross(b) is the opposite of
+  // b.cross(a). With z forward, x.cross(y) is +z.
+  Vector cross(const Vector& other) const;
+
   // Returns a new vector with each component multiplied by "scalar".
   // Usage: Vector v2 = v1 * 2.0;   (the other order, 2.0 * v1, is declared below the class)
   Vector operator*(double scalar) const;
