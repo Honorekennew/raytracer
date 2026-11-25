@@ -60,7 +60,7 @@ and LodePNG stay as they are.
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 
