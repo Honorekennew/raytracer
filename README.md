@@ -5,9 +5,10 @@ Ray tracer for a film studio, written in C++20.
 Discovery notes: [`docs/discovery/discovery-report.md`](docs/discovery/discovery-report.md).
 Domain model: [`docs/domain/domain-model.md`](docs/domain/domain-model.md).
 
-The program renders a red ball lit by the sun, on a grey floor, and saves it as `image.png`. The
-ray tracer traces one ray per pixel through a `Scene` (a sun and a list of shapes: a `Sphere` and a
-`Plane` for now), shades the nearest hit with Lambert's law and writes the image with LodePNG.
+The program renders a red ball and a blue triangle lit by the sun, on a grey floor, and saves it as
+`image.png` and `image.jpg`. The ray tracer traces one ray per pixel through a `Scene` (a sun and a
+list of shapes: a `Sphere`, a `Plane` and a `Triangle` for now), shades the nearest hit with
+Lambert's law and writes the image with LodePNG (PNG) and stb_image_write (JPEG).
 
 ## Build strategy
 
@@ -64,7 +65,7 @@ support `&&`.
 ```sh
 cmake --preset debug             # configure (once, or when CMake files change)
 cmake --build --preset debug     # compile
-./build/debug/src/raytracer      # prints image.png, and writes image.png: a red ball on a grey floor
+./build/debug/src/raytracer      # prints image.png and image.jpg, and writes both: a red ball and a blue triangle on a grey floor
 ```
 
 ### 3. Run the tests

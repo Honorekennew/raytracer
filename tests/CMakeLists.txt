@@ -24,6 +24,8 @@ add_executable(raytracer_tests
   geometry/plane_test.cpp
   geometry/ray_test.cpp
   geometry/sphere_test.cpp
+  geometry/triangle_test.cpp
+  io/jpeg_saver_test.cpp
   io/png_saver_test.cpp
   material/flat_shader_test.cpp
   material/lambert_shader_test.cpp
@@ -35,9 +37,11 @@ add_executable(raytracer_tests
 # Lets every test file write #include "test_helpers.hpp".
 target_include_directories(raytracer_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 # lodepng: the PngSaver tests read the PNG file back with LodePNG's decoder.
+# stb: the JpegSaver tests read the JPEG file back with stb_image.h.
 target_link_libraries(raytracer_tests PRIVATE
   raytracer::core
   lodepng::lodepng
+  stb::stb
   raytracer_options
   Catch2::Catch2WithMain)
 

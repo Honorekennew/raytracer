@@ -9,7 +9,7 @@ Run these inside the dev container (see `README.md`). The shell there is bash.
 ```sh
 cmake --preset debug             # configure
 cmake --build --preset debug     # build
-./build/debug/src/raytracer      # run (prints image.png, writes image.png)
+./build/debug/src/raytracer      # run (prints image.png and image.jpg, writes both)
 ctest --preset debug             # run the tests
 ```
 

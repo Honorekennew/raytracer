@@ -3,8 +3,9 @@
 /out/
 /CMakeUserPresets.json
 
-# Image written by the program
+# Images written by the program
 /image.png
+/image.jpg
 
 # Editors and tools
 .vs/
